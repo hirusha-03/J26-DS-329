@@ -36,6 +36,65 @@ interface AuthContextValue {
   recheck: () => Promise<void>;
 }
 
+// ─── Offline sign-in (M1.8) ──────────────────────────────────────────────────
+// The allowlist lives in Supabase, which is unreachable without signal. After every
+// successful check we remember the result on this device; with no connection we accept
+// that remembered result for up to 7 days (same email only). A real "not allowed"
+// answer or signing out clears it.
+const ALLOWLIST_CACHE_KEY = 'vm_allowlist_ok';
+const ALLOWLIST_CACHE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+
+interface CachedAllowlist extends SupervisorProfile {
+  checkedAt: number;
+}
+
+function readCachedAllowlist(email: string): SupervisorProfile | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = localStorage.getItem(ALLOWLIST_CACHE_KEY);
+    if (!raw) return null;
+    const cached = JSON.parse(raw) as CachedAllowlist;
+    if (cached.email !== email) return null;
+    if (Date.now() - cached.checkedAt > ALLOWLIST_CACHE_MAX_AGE_MS) return null;
+    return { email: cached.email, full_name: cached.full_name, role: cached.role };
+  } catch {
+    return null;
+  }
+}
+
+// The session supabase-js keeps in localStorage (key sb-<project>-auth-token), read
+// without trying to refresh it.
+function readStoredSession(): Session | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && /^sb-.+-auth-token$/.test(key)) {
+        const value = JSON.parse(localStorage.getItem(key) || 'null');
+        const session = (value?.currentSession ?? value) as Session | null;
+        if (session?.user?.email) return session;
+      }
+    }
+  } catch {
+    // ignore malformed storage
+  }
+  return null;
+}
+
+function writeCachedAllowlist(profile: SupervisorProfile | null) {
+  if (typeof window === 'undefined') return;
+  try {
+    if (profile) {
+      const value: CachedAllowlist = { ...profile, checkedAt: Date.now() };
+      localStorage.setItem(ALLOWLIST_CACHE_KEY, JSON.stringify(value));
+    } else {
+      localStorage.removeItem(ALLOWLIST_CACHE_KEY);
+    }
+  } catch {
+    // storage unavailable: behave as before (online check only)
+  }
+}
+
 // ─── Context ──────────────────────────────────────────────────────────────────
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -56,6 +115,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // ── Allowlist check ──────────────────────────────────────────────────────
   const checkAllowlist = useCallback(async (email: string): Promise<boolean> => {
+    // No connection at all: use the remembered result instead of waiting for retries.
+    const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+    const remembered = readCachedAllowlist(email);
+    if (offline && remembered) {
+      setSupervisor(remembered);
+      return true;
+    }
+
     const { data, error } = await supabase
       .from('supervisor_accounts')
       .select('email, full_name, role, is_active')
@@ -65,14 +132,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     if (error) {
       console.error('AuthContext: allowlist query error', error.message);
+      // Supabase unreachable (no signal): fall back to the remembered result.
+      if (remembered) {
+        setSupervisor(remembered);
+        return true;
+      }
       return false;
     }
 
     if (data) {
-      setSupervisor({ email: data.email, full_name: data.full_name, role: data.role });
+      const profile = { email: data.email, full_name: data.full_name, role: data.role };
+      setSupervisor(profile);
+      writeCachedAllowlist(profile);
       return true;
     }
 
+    writeCachedAllowlist(null);
     return false;
   }, []);
 
@@ -117,6 +192,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // ── Public sign-out ──────────────────────────────────────────────────────
   const signOut = useCallback(async () => {
+    writeCachedAllowlist(null);
     await supabase.auth.signOut().catch(() => {});
     if (typeof window !== 'undefined') {
       localStorage.removeItem('google_access_token');
@@ -156,11 +232,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // ── Bootstrap: subscribe to Supabase auth state ───────────────────────────
   useEffect(() => {
+    // M1.8: with no connection an expired access token cannot be refreshed, and
+    // getSession() eventually reports no session. If this device holds a stored session
+    // for a user whose allowlist check is remembered, open the app straight away and do
+    // not treat "no session" as signed out while still offline.
+    const isOffline = () => typeof navigator !== 'undefined' && navigator.onLine === false;
+    let offlineAuthorized = false;
+    if (isOffline()) {
+      const stored = readStoredSession();
+      const email = stored?.user?.email;
+      const remembered = email ? readCachedAllowlist(email) : null;
+      if (stored && remembered) {
+        offlineAuthorized = true;
+        // Deferred one tick (not a synchronous setState inside the effect).
+        void Promise.resolve().then(() => {
+          setSession(stored);
+          setSupervisor(remembered);
+          setStatus('authorized');
+        });
+      }
+    }
+
     // Initial session read
     supabase.auth.getSession().then(async ({ data: { session: s } }) => {
       if (s) {
         await handleSession(s);
-      } else {
+      } else if (!(offlineAuthorized && isOffline())) {
         setStatus('unauthenticated');
       }
     });
@@ -169,6 +266,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, s) => {
       if (s) {
         await handleSession(s);
+      } else if (offlineAuthorized && isOffline()) {
+        // Still offline: keep the remembered sign-in until the connection returns.
       } else {
         // Don't clobber 'denied' status on SIGNED_OUT triggered by our own rejection
         setStatus((prev) => (prev === 'denied' ? 'denied' : 'unauthenticated'));
