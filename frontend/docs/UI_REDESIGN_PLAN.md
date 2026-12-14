@@ -2,7 +2,7 @@
 
 Branch: `issue/hirusha/ui-redesign` (from `main` @ 6d71719, 2026-12-14)
 Owner: Hirusha · Design reference: `ui-ux-pro-max` skill (`D:\claude skills\ui-ux-pro-max-skill`)
-Status: **PLAN — not started** · skeleton **v2 (two modes, task-first field mode)** chosen 2026-12-14
+Status: **M0 done (e06ab9b)** — next M1 · skeleton **v2 (two modes, task-first field mode)** chosen 2026-12-14
 Mockups: https://claude.ai/artifact/V7bXMutXjKumXBqnpuEZkc (page "v2 · Two modes"; "v1" page = restyle of current layout, superseded)
 
 ---
@@ -440,9 +440,9 @@ Work on `issue/hirusha/ui-redesign`; one PR per milestone (O4). Every milestone:
 existing tests green, behaviour/data unchanged unless listed, §8 checklist for touched pages.
 
 ### M0 — Baseline & safety net
-- [ ] M0.1 Plan + mockup link committed; `ai_context` pointer
-- [ ] M0.2 Playwright in `frontend/monitor` (login, home, inspect, history smoke; mocked Supabase/auth)
-- [ ] M0.3 Baseline screenshots of every page at 375 / 768 / 1280 (both apps)
+- [x] M0.1 Plan + mockup link committed; `ai_context` pointer
+- [x] M0.2 Playwright in `frontend/monitor` (login, home, inspect, history smoke; mocked Supabase/auth)
+- [x] M0.3 Baseline screenshots of every page at 375 / 768 / 1280 (both apps)
 - **Exit:** baseline exists; tests run locally
 
 ### M1 — PWA platform & one address
