@@ -32,8 +32,9 @@ export async function seedSession(page: Page) {
   );
 }
 
-export async function mockSupabase(page: Page, opts: { allowlisted?: boolean; rows?: Rows } = {}) {
+export async function mockSupabase(page: Page, opts: { allowlisted?: boolean; rows?: Rows; role?: string } = {}) {
   const allowlisted = opts.allowlisted ?? true;
+  const role = opts.role ?? "supervisor";
   const rows = opts.rows ?? {};
 
   await page.route(`${SUPABASE_URL}/rest/v1/**`, (route) => {
@@ -42,7 +43,7 @@ export async function mockSupabase(page: Page, opts: { allowlisted?: boolean; ro
     const headers = { "content-range": "*/0", "access-control-expose-headers": "content-range" };
 
     if (table === "supervisor_accounts") {
-      const row = { email: TEST_EMAIL, full_name: "Test Supervisor", role: "supervisor", is_active: true };
+      const row = { email: TEST_EMAIL, full_name: "Test Supervisor", role, is_active: true };
       return route.fulfill({ json: allowlisted ? [row] : [], headers });
     }
     if (req.method() !== "GET" && req.method() !== "HEAD") {
@@ -57,7 +58,17 @@ export async function mockSupabase(page: Page, opts: { allowlisted?: boolean; ro
   await page.route("https://api.open-meteo.com/**", (route) => route.abort());
 }
 
-export async function signedIn(page: Page, rows?: Rows) {
-  await mockSupabase(page, { rows });
+/**
+ * Signed in, allowlisted user. `mode` pre-sets the app mode on this device (default "field",
+ * so existing tests keep the field shell); pass null to let the role decide.
+ */
+export async function signedIn(page: Page, rows?: Rows, opts: { role?: string; mode?: "field" | "analyst" | null } = {}) {
+  await mockSupabase(page, { rows, role: opts.role });
   await seedSession(page);
+  const mode = opts.mode === undefined ? "field" : opts.mode;
+  await page.addInitScript((m) => {
+    if (!m) return; // let the role decide, including the first-visit landing redirect
+    if (!window.localStorage.getItem("vm_mode")) window.localStorage.setItem("vm_mode", m);
+    window.sessionStorage.setItem("vm_landed", "1");
+  }, mode);
 }

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Camera, Leaf, MapPin, Plus, Search } from "lucide-react";
 import {
-  Badge, Button, Card, Dialog, EmptyState, ErrorState, ErrorSummary, IconButton, Legend, List, ListRowButton,
+  Badge, Button, Card, PageHeader, Dialog, EmptyState, ErrorState, ErrorSummary, IconButton, Legend, List, ListRowButton,
   ListRowLink, OfflineNotice, ProgressBar, Section, Segmented, SelectField, Sheet, Skeleton, StatCard,
   StatusPill, StepProgress, SyncStatus, TextField, TextareaField, ToastProvider, useToast,
 } from "@vanilla/ui";
@@ -31,6 +31,11 @@ function Content() {
         <h1 className="text-h1 font-bold text-brand-900">Component review</h1>
         <p className="text-body text-ink-muted">Check at 375px, with reduced motion and 200% text size.</p>
       </header>
+
+      <Section title="Page header">
+        <PageHeader eyebrow="Mon 14 Dec · Zone A round" title="Today" subtitle="12 of 20 plants done" status={<SyncStatus state="synced" onBrand />} />
+        <PageHeader tone="plain" back={{ href: "#", label: "Back to Today" }} title="Log inspection" subtitle="A01-P014 · Zone A" status={<SyncStatus state="offline" pending={1} />} />
+      </Section>
 
       <Section title="Buttons">
         <div className="flex flex-wrap gap-3">

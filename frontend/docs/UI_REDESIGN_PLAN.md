@@ -2,7 +2,7 @@
 
 Branch: `issue/hirusha/ui-redesign` (from `main` @ 6d71719, 2026-12-14)
 Owner: Hirusha · Design reference: `ui-ux-pro-max` skill (`D:\claude skills\ui-ux-pro-max-skill`)
-Status: **M0, M1 (incl. M1.8), M2 done** — next M3 (shell, modes, navigation) · skeleton **v2 (two modes, task-first field mode)** chosen 2026-12-14
+Status: **M0, M1 (incl. M1.8), M2, M3 done** — next M4 (field pages) · skeleton **v2 (two modes, task-first field mode)** chosen 2026-12-14
 Mockups: https://claude.ai/artifact/V7bXMutXjKumXBqnpuEZkc (page "v2 · Two modes"; "v1" page = restyle of current layout, superseded)
 
 ---
@@ -470,13 +470,15 @@ existing tests green, behaviour/data unchanged unless listed, §8 checklist for 
 - **Done 2026-12-14:** `frontend/ui` (`@vanilla/ui`) linked as workspace dep in both apps; tokens use NEW names (canvas, card, inset, ink, line, brand-*, map-*) so existing classes are untouched; dashboard ok/warn/danger now from shared tokens (warn #8a5000, better contrast); `line-strong` darkened to #858f89 (3:1 on canvas). Fonts loaded as CSS vars only (pages switch in M3–M5). Showcase `/dev/ui` (dev only; prod renders not-found). CI runs `contrast.mjs`; Render builds from repo root + buildFilter `frontend/ui/**`. Tests: monitor 26/26 (incl. showcase: no h-scroll, ≥44px), dashboard 44/44, PWA 8/8.
 
 ### M3 — Shell, modes & navigation (v2 skeleton)
-- [ ] M3.1 `AppShell` + `PageHeader` (safe areas, sync chip)
-- [ ] M3.2 Field `BottomTabs` (Today · Map · Me); analyst `SideNav` with mode toggle
-- [ ] M3.3 Mode layer (additive): role → default mode (O7), localStorage override, nav shell per mode, optional `/dashboard`→analyst hop; AuthGate untouched
-- [ ] M3.4 Entry points (no route removed): Today on `/dashboard`; Near Me, History, Add plant, Plants, Full inspection form, GPS re-capture under Me › More tools
-- [ ] M3.5 Remove `ClientLayout` path special-cases + desktop banner CSS override
-- [ ] M3.6 Analyst mode on phone (O6)
+- [x] M3.1 `AppShell` + `PageHeader` (safe areas, sync chip) — PageHeader built (pages adopt it in M4); layouts use dvh + safe-area padding
+- [x] M3.2 Field `BottomTabs` (Today · Map · Me); analyst `SideNav` with mode toggle — shared SideNav/BottomTabs in @vanilla/ui; old SideNav/BottomNav (both apps) removed, their sign-out/user/current-page logic carried over
+- [x] M3.3 Mode layer (additive): role → default mode (O7), localStorage override, nav shell per mode, optional `/dashboard`→analyst hop; AuthGate untouched — vm_mode (localStorage, shared by both apps), role default supervisor/admin→analyst else field, first /dashboard view per session hops analysts to /analytics/overview
+- [x] M3.4 Entry points (no route removed): Today on `/dashboard`; Near Me, History, Add plant, Plants, Full inspection form, GPS re-capture under Me › More tools — Me shows mode switch + More tools (Profile logic untouched)
+- [x] M3.5 Remove `ClientLayout` path special-cases + desktop banner CSS override — partial: wizard-page layout rules KEPT (pages still old) and desktop banner CSS override kept until M4 page restyles
+- [x] M3.6 Analyst mode on phone (O6) — analyst phone tabs Overview · Modules (sheet) · Plants · Me
 - **Exit:** both modes navigable on phone + desktop; no content under bars
+- **Done 2026-12-14:** tests monitor 37 (+shell.spec: tabs/sidebar per mode, Me current, Modules sheet, mode switch persists, supervisor lands on analytics / inspector stays, no tabs on wizard pages), dashboard 44+4 (shell.spec), PWA 8/8 ×2. Browser check: analyst landing + Field/Analyst switch work with a real account.
+- Notes: field "Map" (/digital-twin) is a tab/sidebar item again (a teammate had hidden it from the old desktop sidebar in 6d236d0 — confirm with M2 owner). Sidebar breakpoint unified at lg (dashboard was md). TestSprite's absolute-XPath test needs updating.
 
 ### M4 — Field mode pages
 - [ ] M4.1 Login (role-aware landing, error/offline states)

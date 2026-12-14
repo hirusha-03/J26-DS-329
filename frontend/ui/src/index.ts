@@ -10,3 +10,7 @@ export { EmptyState, ErrorState, Skeleton } from "./components/Feedback";
 export { ToastProvider, useToast, type ToastOptions } from "./components/Toast";
 export { Sheet, Dialog } from "./components/Overlay";
 export { StepProgress, ProgressBar, Legend, type LegendShape } from "./components/Progress";
+// Shell (M3): modes, navigation, sidebar, bottom tabs, page header
+export { type AppMode, MODE_KEY, MODE_HOME, defaultModeForRole, readMode, writeMode, useAppMode } from "./shell/mode";
+export { type NavItem, type NavGroup, TABS, SIDEBAR, MORE_TOOLS, RESEARCH_MODULES, isCurrent } from "./shell/nav";
+export { type LinkRenderer, plainLink, ModeSwitch, SideNav, SideNavUser, BottomTabs, ModulesSheet, PageHeader } from "./shell/Shell";

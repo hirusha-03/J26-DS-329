@@ -3,8 +3,7 @@
 import { useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { AuthProvider, useAuth } from '../context/AuthContext';
-import BottomNav from './BottomNav';
-import SideNav from './SideNav';
+import { FieldBottomTabs, FieldSideNav, ModeLanding } from './shell/AppNav';
 import OfflineBanner from './OfflineBanner';
 import { InspectionProvider } from '../context/InspectionContext';
 import ServiceWorkerManager from './pwa/ServiceWorkerManager';
@@ -63,26 +62,23 @@ function AuthGate({ children }: { children: React.ReactNode }) {
   const hasDesktopLayout = pathname?.startsWith('/add-plant') || pathname?.startsWith('/inspect/form');
   const phoneColumnOnly = hasOwnFooterNav && !hasDesktopLayout;
   const mainClass = phoneColumnOnly
-    ? 'w-full max-w-md mx-auto bg-white shadow-sm min-h-[calc(100vh-4rem)] relative pb-6 border-x border-border-light'
-    : `w-full max-w-md mx-auto bg-white shadow-sm min-h-[calc(100vh-4rem)] relative ${hasOwnFooterNav ? 'pb-6' : 'pb-20'} border-x border-border-light ` +
+    ? 'w-full max-w-md mx-auto bg-white shadow-sm min-h-[calc(100dvh-4rem)] relative pb-6 border-x border-border-light'
+    : `w-full max-w-md mx-auto bg-white shadow-sm min-h-[calc(100dvh-4rem)] relative ${hasOwnFooterNav ? 'pb-6' : 'pb-[calc(5rem+var(--safe-bottom))]'} border-x border-border-light ` +
       'lg:max-w-7xl lg:bg-transparent lg:shadow-none lg:border-x-0 lg:px-6 lg:pt-5 lg:pb-8 lg:min-h-0';
 
   return (
     <InspectionProvider>
       {/* Phone-width wizard pages pin footers centred on the viewport, so their column is not
           shifted by the sidebar (it still clears the 15rem sidebar from lg upwards). */}
-      <div className={`flex min-h-screen flex-col bg-slate-50 text-slate-900 ${phoneColumnOnly ? '' : 'lg:pl-60'}`}>
-        <SideNav />
+      <div className={`flex min-h-dvh flex-col bg-slate-50 text-slate-900 ${phoneColumnOnly ? '' : 'lg:pl-60'}`}>
+        <ModeLanding />
+        <FieldSideNav />
         <OfflineBanner />
 
         <main data-shell className={`flex-1 ${mainClass}`}>{children}</main>
 
-        {/* ── Mobile bottom navigation ── */}
-        {!hasOwnFooterNav && (
-          <div className="lg:hidden">
-            <BottomNav />
-          </div>
-        )}
+        {/* ── Phone/tablet bottom tabs (mode-aware: Today · Map · Me, or analyst tabs) ── */}
+        {!hasOwnFooterNav && <FieldBottomTabs />}
       </div>
     </InspectionProvider>
   );

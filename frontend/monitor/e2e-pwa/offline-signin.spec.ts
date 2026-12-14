@@ -14,7 +14,16 @@ function session(expiresInSec: number) {
   });
 }
 
+// These tests are about the field app's start-up, so pin field mode (no analyst landing redirect).
+async function fieldMode(page: Page) {
+  await page.addInitScript(() => {
+    localStorage.setItem("vm_mode", "field");
+    sessionStorage.setItem("vm_landed", "1");
+  });
+}
+
 async function onlineFirstVisit(page: Page) {
+  await fieldMode(page);
   await mockSupabase(page);
   await page.addInitScript(([k, v]) => { if (!localStorage.getItem(k)) localStorage.setItem(k, v); }, [KEY, session(86400)] as const);
   await page.goto("/dashboard");
@@ -50,6 +59,7 @@ test("offline cold start with an expired access token stays signed in", async ({
 });
 
 test("no earlier sign-in on this device: offline start does not let anyone in", async ({ page, context }) => {
+  await fieldMode(page);
   await mockSupabase(page);
   await page.addInitScript(([k, v]) => localStorage.setItem(k, v), [KEY, session(86400)] as const);
   await page.goto("/dashboard");

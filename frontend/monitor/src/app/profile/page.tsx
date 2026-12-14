@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { User, Database, LogOut, ShieldAlert } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { getSubmissionsCount, getMortalityCount, clearAllTables } from '../../lib/offline-db';
+import MeShortcuts from '../../components/shell/MeShortcuts';
 
 export default function ProfilePage() {
   const { supervisor, signOut } = useAuth();
@@ -100,6 +101,9 @@ export default function ProfilePage() {
             </button>
           </div>
         )}
+
+        {/* App mode + more tools (UI redesign M3) */}
+        <MeShortcuts />
 
         {/* CACHE & STORAGE MANAGEMENT */}
         <div className="bg-white rounded-2xl border border-border-light p-5 shadow-xs space-y-4">
