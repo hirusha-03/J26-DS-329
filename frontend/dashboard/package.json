@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:baseline": "playwright test -c playwright.baseline.config.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.108.2",
