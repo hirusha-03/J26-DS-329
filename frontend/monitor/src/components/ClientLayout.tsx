@@ -7,6 +7,7 @@ import BottomNav from './BottomNav';
 import SideNav from './SideNav';
 import OfflineBanner from './OfflineBanner';
 import { InspectionProvider } from '../context/InspectionContext';
+import ServiceWorkerManager from './pwa/ServiceWorkerManager';
 
 function AuthGate({ children }: { children: React.ReactNode }) {
   const { status } = useAuth();
@@ -22,17 +23,7 @@ function AuthGate({ children }: { children: React.ReactNode }) {
     }
   }, [status, pathname, router]);
 
-  useEffect(() => {
-    if (
-      typeof window !== 'undefined' &&
-      'serviceWorker' in navigator &&
-      process.env.NODE_ENV === 'production'
-    ) {
-      navigator.serviceWorker.register('/sw.js')
-        .then((reg) => console.log('SW registered:', reg.scope))
-        .catch((err) => console.error('SW registration failed:', err));
-    }
-  }, []);
+  // Service worker registration moved to <ServiceWorkerManager /> (M1: versioned SW + update prompt).
 
   if (status === 'loading' || status === 'checking') {
     return (
@@ -101,6 +92,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
   return (
     <AuthProvider>
       <AuthGate>{children}</AuthGate>
+      <ServiceWorkerManager />
     </AuthProvider>
   );
 }

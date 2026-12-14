@@ -39,8 +39,13 @@ services:
         sync: false
       - key: NEXT_PUBLIC_DRIVE_ZONE_D_FOLDER_ID
         sync: false
+      # One installed app: /analytics/* is forwarded to the dashboard service below.
+      # Set to the dashboard's Render URL, e.g. https://vanilla-monitor-dashboard.onrender.com
+      - key: DASHBOARD_ORIGIN
+        sync: false
 
   # 3. Next.js Dashboard (Node Web Service) — analytics/overview app
+  #    Served to users through the frontend service at <frontend URL>/analytics (basePath).
   - type: web
     name: vanilla-monitor-dashboard
     env: node
@@ -54,3 +59,6 @@ services:
         sync: false
       - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
         sync: false
+      # Require the field app's sign-in (session + active supervisor_accounts row).
+      - key: NEXT_PUBLIC_REQUIRE_AUTH
+        value: "1"

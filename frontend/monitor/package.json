@@ -9,7 +9,8 @@
     "lint": "eslint",
     "eval:meter": "node scripts/eval-meter.mjs",
     "test:e2e": "playwright test",
-    "test:baseline": "playwright test -c playwright.baseline.config.ts"
+    "test:baseline": "playwright test -c playwright.baseline.config.ts",
+    "test:pwa": "playwright test -c playwright.pwa.config.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",

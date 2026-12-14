@@ -25,8 +25,11 @@ export default function BottomNav() {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 border-t border-border-light bg-white px-2 shadow-lg">
-      <div className="mx-auto flex h-full max-w-md justify-around items-center">
+    <nav
+      className="fixed bottom-0 left-0 right-0 z-50 border-t border-border-light bg-white px-2 shadow-lg"
+      style={{ paddingBottom: 'var(--safe-bottom)' }}
+    >
+      <div className="mx-auto flex h-16 max-w-md justify-around items-center">
         {navItems.map((item) => {
           const Icon = ICON_MAP[item.icon];
           const isActive = pathname === item.href || (item.href === '/new-inspection' && pathname?.startsWith('/new-inspection'));

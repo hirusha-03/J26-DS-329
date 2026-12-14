@@ -49,7 +49,7 @@ async function harness(page: Page, options: {
     if (options.explain) await options.explain(route, response);
     else await route.fulfill({ json: response });
   });
-  await page.goto("/disease-detection");
+  await page.goto("/analytics/disease-detection");
   await expect(page.getByText("Model e1-test", { exact: true })).toBeVisible();
   const file = { name: "leaf.png", mimeType: "image/png", buffer: Buffer.from(crop.split(",")[1], "base64") };
   await page.locator('input[type="file"]').setInputFiles(file);
