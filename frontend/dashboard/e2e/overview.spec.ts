@@ -43,7 +43,7 @@ async function harness(page: Page, opts: { hotspots?: unknown[]; diseaseUp?: boo
       : r.fulfill({ json: { model_loaded: true, model_version: "e1-test", classes: [], status: "baseline, not validated", detail: null } }),
   );
   await page.route("http://127.0.0.1:8001/health", (r) => r.abort("connectionrefused"));
-  await page.goto("/overview");
+  await page.goto("/analytics/overview");
 }
 
 test("ranks the field plan by reason and skips dead plants", async ({ page }) => {

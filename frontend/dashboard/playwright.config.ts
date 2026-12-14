@@ -19,7 +19,7 @@ export default defineConfig({
   ],
   webServer: {
     command: "npm run dev -- --hostname 127.0.0.1 --port 3101",
-    url: "http://127.0.0.1:3101/disease-detection",
+    url: "http://127.0.0.1:3101/analytics/disease-detection",
     reuseExistingServer: false,
     timeout: 120_000,
     env: {

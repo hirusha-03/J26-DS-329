@@ -2,7 +2,7 @@
 
 Branch: `issue/hirusha/ui-redesign` (from `main` @ 6d71719, 2026-12-14)
 Owner: Hirusha · Design reference: `ui-ux-pro-max` skill (`D:\claude skills\ui-ux-pro-max-skill`)
-Status: **M0 done (e06ab9b)** — next M1 · skeleton **v2 (two modes, task-first field mode)** chosen 2026-12-14
+Status: **M0, M1 done** — next M2 (F1 offline sign-in awaiting decision) · skeleton **v2 (two modes, task-first field mode)** chosen 2026-12-14
 Mockups: https://claude.ai/artifact/V7bXMutXjKumXBqnpuEZkc (page "v2 · Two modes"; "v1" page = restyle of current layout, superseded)
 
 ---
@@ -446,14 +446,18 @@ existing tests green, behaviour/data unchanged unless listed, §8 checklist for 
 - **Exit:** baseline exists; tests run locally
 
 ### M1 — PWA platform & one address
-- [ ] M1.1 Service worker rewrite: network-first pages, cache-first `/_next/static`, versioned cache, old v1 cache purge
-- [ ] M1.2 Update prompt toast ("New version — Reload") + `/offline` page
-- [ ] M1.3 Manifest: `id`, `scope`, PNG + maskable icons, apple-touch-icon, shortcuts, screenshots, `orientation: any`
-- [ ] M1.4 Root metadata: `viewport` (viewportFit cover, themeColor), `appleWebApp`; safe-area vars; `dvh`
-- [ ] M1.5 Dashboard `basePath: /analytics`, `/geo` asset paths, remove its manifest + SW
-- [ ] M1.6 Monitor rewrite `/analytics/*` → `DASHBOARD_ORIGIN`; `render.yaml` env
-- [ ] M1.7 Dashboard auth guard (shared same-origin session)
+- [x] M1.1 Service worker rewrite: network-first pages, cache-first `/_next/static`, versioned cache, old v1 cache purge
+- [x] M1.2 Update prompt toast ("New version — Reload") + `/offline` page
+- [x] M1.3 Manifest: `id`, `scope`, PNG + maskable icons, apple-touch-icon, shortcuts, `orientation: any` (store `screenshots` → M6, after the new UI exists)
+- [x] M1.4 Root metadata: `viewport` (viewportFit cover, themeColor), `appleWebApp`; safe-area vars (bottom nav uses them). `dvh` swap → M3.1 with the shell
+- [x] M1.5 Dashboard `basePath: /analytics`, `/geo` asset paths, remove its manifest + SW
+- [x] M1.6 Monitor rewrite `/analytics/*` → `DASHBOARD_ORIGIN`; `render.yaml` env
+- [x] M1.7 Dashboard auth guard (shared same-origin session)
 - **Exit:** installed PWA reaches field + analytics without leaving the app; redeploy shows update prompt; offline shows cache or `/offline`
+- **Done 2026-12-14:** `npm run test:pwa -w frontend/monitor` (prod builds, see `monitor/e2e-pwa/README.md`) 4/4; dashboard e2e 44/44 under `/analytics`; monitor smoke 18/18.
+- **Finding F1 (existing logic, not changed):** offline *cold start* hangs on "Verifying access…" — `AuthContext.checkAllowlist` queries Supabase on every start and never resolves offline. Field app unusable without signal until it was opened online in the same session. Fix = auth logic change (e.g. remember last successful allowlist check on the device for N days) → **needs owner OK**; proposed as M1.8.
+- [ ] M1.8 (needs OK) Offline cold start: cache last allowlist result, fall back to it when Supabase is unreachable
+- Deploy notes: `DASHBOARD_ORIGIN` must be set on the frontend service **at build time** (rewrites are compiled); dashboard dev URL is now `http://localhost:3001/analytics`; users who installed the old separate dashboard app should remove it.
 
 ### M2 — Design system (`@vanilla/ui`)
 - [ ] M2.1 Workspace package scaffold; `transpilePackages` + Tailwind `@source` in both apps

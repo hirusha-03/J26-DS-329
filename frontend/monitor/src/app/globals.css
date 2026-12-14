@@ -68,3 +68,11 @@ body {
     background-color: var(--color-primary-container);
   }
 }
+
+/* Installed PWA (viewport-fit=cover): space taken by the notch / home bar. Zero in a normal browser. */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}

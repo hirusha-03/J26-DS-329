@@ -19,7 +19,7 @@ export default defineConfig({
   ],
   webServer: {
     command: "npm run dev -- --hostname 127.0.0.1 --port 3104",
-    url: "http://127.0.0.1:3104/overview",
+    url: "http://127.0.0.1:3104/analytics/overview",
     reuseExistingServer: false,
     timeout: 180_000,
     env: {

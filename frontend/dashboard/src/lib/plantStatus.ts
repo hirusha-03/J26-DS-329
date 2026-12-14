@@ -8,6 +8,7 @@
 import type { FeatureCollection } from "geojson";
 import { BLOCK_RULES, STALE_AFTER_DAYS, VALID_GPS_BOUNDS } from "./mapConfig";
 import { supabase } from "./supabase";
+import { BASE_PATH } from "./constants";
 
 export type PlantStatus = "healthy" | "moderate" | "high-risk" | "dead" | "not-inspected";
 export type BlockLevel = "good" | "watch" | "concern" | "insufficient" | "no-data";
@@ -309,7 +310,7 @@ async function selectAll<T>(client: NonNullable<typeof supabase>, table: string,
 /** Real plants and spatial health hotspots from Supabase twin_state & plant_health_hotspots. */
 export async function fetchPlantRows(): Promise<FetchResult> {
   if (DEMO_MODE) {
-    const res = await fetch("/geo/demo/demo_plants.json");
+    const res = await fetch(`${BASE_PATH}/geo/demo/demo_plants.json`);
     if (!res.ok) throw new Error("Demo data not found in public/geo/demo/.");
     return { rows: (await res.json()) as PlantRow[], source: "local_demo", hotspots: [] };
   }
@@ -437,7 +438,7 @@ export interface PlantationGeo {
  * Missing files are tolerated: the map then shows plant points only.
  */
 export async function loadGeo(): Promise<PlantationGeo> {
-  const dir = DEMO_MODE ? "/geo/demo" : "/geo";
+  const dir = `${BASE_PATH}${DEMO_MODE ? "/geo/demo" : "/geo"}`;
   const get = async (name: string) => {
     try {
       const res = await fetch(`${dir}/${name}.geojson`);

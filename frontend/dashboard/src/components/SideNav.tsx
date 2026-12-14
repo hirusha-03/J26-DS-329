@@ -24,7 +24,7 @@ import {
 
 // Same sidebar as the field app (frontend/monitor/src/components/SideNav.tsx); keep the two in sync.
 // Field-app pages live in frontend/monitor, the research modules in this app.
-const MONITOR_URL = (process.env.NEXT_PUBLIC_MONITOR_URL || "http://localhost:3000").replace(/\/$/, "");
+const MONITOR_URL = (process.env.NEXT_PUBLIC_MONITOR_URL || "").replace(/\/$/, "");
 
 const FIELD_ITEMS = [
   { path: "/dashboard", label: "Home", icon: Home },

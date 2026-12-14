@@ -8,7 +8,7 @@ import type { TrendRow } from "./cycleChanges";
 const ADVISORY_API_URL = process.env.NEXT_PUBLIC_ADVISORY_API_URL || "http://127.0.0.1:8001";
 const MODULE_TIMEOUT_MS = 3000;
 // Field-app pages (inspection, history) live in frontend/monitor; same default as SideNav.
-export const MONITOR_URL = (process.env.NEXT_PUBLIC_MONITOR_URL || "http://localhost:3000").replace(/\/$/, "");
+export const MONITOR_URL = (process.env.NEXT_PUBLIC_MONITOR_URL || "").replace(/\/$/, "");
 
 export interface PlantData {
   plants: PlantView[];

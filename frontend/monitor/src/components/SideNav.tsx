@@ -20,9 +20,9 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
-// Same sidebar as the analytics app (frontend/dashboard/src/components/SideNav.tsx); keep the two in sync.
+// Same address (one PWA): the analytics app is served at /analytics. Same sidebar as the analytics app (frontend/dashboard/src/components/SideNav.tsx); keep the two in sync.
 // The research modules live in that app.
-const DASHBOARD_URL = (process.env.NEXT_PUBLIC_DASHBOARD_URL || 'http://localhost:3001').replace(/\/$/, '');
+const DASHBOARD_URL = (process.env.NEXT_PUBLIC_DASHBOARD_URL || '/analytics').replace(/\/$/, '');
 
 const FIELD_ITEMS = [
   { href: '/dashboard', label: 'Home', icon: Home },

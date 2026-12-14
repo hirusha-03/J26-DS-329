@@ -5,11 +5,11 @@ import path from "node:path";
 const OUT = path.resolve(__dirname, "../../docs/redesign-baseline/dashboard");
 
 const pages: Array<[string, string]> = [
-  ["overview", "/overview"],
-  ["disease-detection", "/disease-detection"],
-  ["digital-twin", "/digital-twin"],
-  ["growth-forecast", "/growth-forecast"],
-  ["advisory", "/advisory"],
+  ["overview", "/analytics/overview"],
+  ["disease-detection", "/analytics/disease-detection"],
+  ["digital-twin", "/analytics/digital-twin"],
+  ["growth-forecast", "/analytics/growth-forecast"],
+  ["advisory", "/analytics/advisory"],
 ];
 
 for (const [name, url] of pages) {
