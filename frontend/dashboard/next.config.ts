@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   output: "standalone",
   basePath: BASE_PATH,
   env: { NEXT_PUBLIC_BASE_PATH: BASE_PATH },
+  // Shared design system (frontend/ui), shipped as TypeScript source.
+  transpilePackages: ["@vanilla/ui"],
   // Keep the dev-only Next.js badge off the sidebar.
   devIndicators: { position: "bottom-right" },
 };

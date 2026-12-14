@@ -18,7 +18,14 @@ services:
     name: vanilla-monitor-frontend
     env: node
     rootDir: frontend/monitor
-    buildCommand: npm install && npm run build
+    # Install from the repo root so the shared workspace package (frontend/ui) is linked.
+    buildCommand: cd ../.. && npm install && npm run build -w frontend/monitor
+    buildFilter:
+      paths:
+        - frontend/monitor/**
+        - frontend/ui/**
+        - package.json
+        - package-lock.json
     startCommand: npm run start
     envVars:
       - key: NEXT_PUBLIC_BACKEND_URL
@@ -50,7 +57,14 @@ services:
     name: vanilla-monitor-dashboard
     env: node
     rootDir: frontend/dashboard
-    buildCommand: npm install && npm run build
+    # Install from the repo root so the shared workspace package (frontend/ui) is linked.
+    buildCommand: cd ../.. && npm install && npm run build -w frontend/dashboard
+    buildFilter:
+      paths:
+        - frontend/dashboard/**
+        - frontend/ui/**
+        - package.json
+        - package-lock.json
     startCommand: npm run start
     envVars:
       - key: NEXT_PUBLIC_API_URL

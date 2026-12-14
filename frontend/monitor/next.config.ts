@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
   // Keep the dev-only Next.js badge off the sidebar.
   devIndicators: { position: "bottom-right" },
   env: { NEXT_PUBLIC_APP_VERSION: APP_VERSION },
+  // Shared design system (frontend/ui), shipped as TypeScript source.
+  transpilePackages: ["@vanilla/ui"],
   async rewrites() {
     return [
       { source: "/analytics", destination: `${DASHBOARD_ORIGIN}/analytics` },

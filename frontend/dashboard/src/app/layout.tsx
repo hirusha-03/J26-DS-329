@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import ClientLayout from "@/components/ClientLayout";
+import { fontVariables } from "./fonts";
 
 // Same installed app as the field app: point at its manifest and icons (served at the site root).
 export const metadata: Metadata = {
@@ -25,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className={`${fontVariables} h-full antialiased`}>
       <body className="min-h-full bg-surface">
         <ClientLayout>{children}</ClientLayout>
       </body>

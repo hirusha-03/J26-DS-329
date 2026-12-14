@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "@vanilla/ui/tokens.css";
+@source "../../../ui/src";
 
 /* Tailwind v4 only generates utilities (text-text-primary, bg-primary, ...) from @theme. */
 @theme {
@@ -9,13 +11,7 @@
   --color-text-primary: #1a1a1a;
   --color-text-secondary: #6b7280;
 
-  /* Diagnosis tones: meaning only, never decoration */
-  --color-ok: #2c694e;
-  --color-ok-soft: #e7f1ec;
-  --color-warn: #9a5b06;
-  --color-warn-soft: #fdf3e2;
-  --color-danger: #b42318;
-  --color-danger-soft: #fdecea;
+  /* Diagnosis tones (ok/warn/danger + -soft) now come from @vanilla/ui/tokens.css */
 }
 
 :root {

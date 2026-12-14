@@ -2,7 +2,7 @@
 
 Branch: `issue/hirusha/ui-redesign` (from `main` @ 6d71719, 2026-12-14)
 Owner: Hirusha · Design reference: `ui-ux-pro-max` skill (`D:\claude skills\ui-ux-pro-max-skill`)
-Status: **M0, M1 (incl. M1.8) done** — M2 in progress · skeleton **v2 (two modes, task-first field mode)** chosen 2026-12-14
+Status: **M0, M1 (incl. M1.8), M2 done** — next M3 (shell, modes, navigation) · skeleton **v2 (two modes, task-first field mode)** chosen 2026-12-14
 Mockups: https://claude.ai/artifact/V7bXMutXjKumXBqnpuEZkc (page "v2 · Two modes"; "v1" page = restyle of current layout, superseded)
 
 ---
@@ -216,7 +216,7 @@ frontend/ui/
 | `vanilla-cream` / `vanilla-pod` | `#f6ecd6` / `#6b4a1f` | warm accent, brand mark, citations | pod on cream 6.8:1 |
 | `bg` / `surface` / `surface-2` | `#f7f8f4` / `#ffffff` / `#eef1ea` | page (off-white, less glare) / card / inset | — |
 | `text` / `text-muted` | `#18201b` / `#55605a` | body / secondary | 15.6:1 / 6.1:1 |
-| `border` / `border-input` | `#dde3dc` / `#8b958f` | dividers / input + button outlines | input 3.1:1 (non-text ≥3:1) |
+| `border` / `border-input` (`line` / `line-strong`) | `#dde3dc` / `#858f89` | dividers / input + button outlines | 3.1:1 on canvas, 3.3:1 on card (non-text ≥3:1) |
 | `ok` / `ok-soft` | `#2c694e` / `#e6f2eb` | healthy, synced | 5.6:1 |
 | `warn` / `warn-soft` | `#8a5000` / `#fbf0dc` | needs care, leaf spot | 5.8:1 |
 | `danger` / `danger-soft` | `#b42318` / `#fdecea` | disease, stem rot, delete | 5.8:1 |
@@ -460,13 +460,14 @@ existing tests green, behaviour/data unchanged unless listed, §8 checklist for 
 - Deploy notes: `DASHBOARD_ORIGIN` must be set on the frontend service **at build time** (rewrites are compiled); dashboard dev URL is now `http://localhost:3001/analytics`; users who installed the old separate dashboard app should remove it.
 
 ### M2 — Design system (`@vanilla/ui`)
-- [ ] M2.1 Workspace package scaffold; `transpilePackages` + Tailwind `@source` in both apps
-- [ ] M2.2 Tokens (§3.2–3.4) as `@theme`; contrast check script in CI
-- [ ] M2.3 Fonts via `next/font` (Fira Sans, Fira Code, Noto Sans Sinhala)
-- [ ] M2.4 Primitives: Button, IconButton, Field, Badge/StatusPill, Card, StatCard, ListRow, Segmented
-- [ ] M2.5 Feedback: Toast, Sheet, Dialog, EmptyState, ErrorState, Skeleton, SyncStatus, OfflineBanner, StepProgress, Legend
-- [ ] M2.6 Dev-only `/dev/ui` showcase
+- [x] M2.1 Workspace package scaffold; `transpilePackages` + Tailwind `@source` in both apps
+- [x] M2.2 Tokens (§3.2–3.4) as `@theme`; contrast check script in CI
+- [x] M2.3 Fonts via `next/font` (Fira Sans, Fira Code, Noto Sans Sinhala)
+- [x] M2.4 Primitives: Button, IconButton, Field, Badge/StatusPill, Card, StatCard, ListRow, Segmented
+- [x] M2.5 Feedback: Toast, Sheet, Dialog, EmptyState, ErrorState, Skeleton, SyncStatus, OfflineBanner, StepProgress, Legend
+- [x] M2.6 Dev-only `/dev/ui` showcase
 - **Exit:** every component meets its §3.5 spec; contrast script passes
+- **Done 2026-12-14:** `frontend/ui` (`@vanilla/ui`) linked as workspace dep in both apps; tokens use NEW names (canvas, card, inset, ink, line, brand-*, map-*) so existing classes are untouched; dashboard ok/warn/danger now from shared tokens (warn #8a5000, better contrast); `line-strong` darkened to #858f89 (3:1 on canvas). Fonts loaded as CSS vars only (pages switch in M3–M5). Showcase `/dev/ui` (dev only; prod renders not-found). CI runs `contrast.mjs`; Render builds from repo root + buildFilter `frontend/ui/**`. Tests: monitor 26/26 (incl. showcase: no h-scroll, ≥44px), dashboard 44/44, PWA 8/8.
 
 ### M3 — Shell, modes & navigation (v2 skeleton)
 - [ ] M3.1 `AppShell` + `PageHeader` (safe areas, sync chip)

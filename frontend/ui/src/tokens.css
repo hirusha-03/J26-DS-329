@@ -1,0 +1,125 @@
+/*
+ * Vanilla Monitor design tokens (UI redesign plan §3.2–3.4).
+ * Import from an app's globals.css AFTER `@import "tailwindcss";`:
+ *   @import "@vanilla/ui/tokens.css";
+ *   @source "<relative path to>/ui/src";
+ *
+ * Names are new on purpose (canvas, card, ink, line, brand-*, map-*), so existing
+ * page classes (bg-surface, text-text-primary, zone-a …) keep working until each
+ * page is moved over. Every text/background pair is checked by scripts/contrast.mjs.
+ */
+
+@theme {
+  /* Brand (forest) */
+  --color-brand-900: #012d1d;
+  --color-brand-800: #1b4332;
+  --color-brand-600: #2c694e;
+  --color-brand-100: #d8f3dc;
+  --color-nav-text: #b7d3c3;   /* text on brand-800 */
+  --color-nav-muted: #9fbfad;  /* secondary text on brand-800 */
+
+  /* Vanilla accent */
+  --color-vanilla-cream: #f6ecd6;
+  --color-vanilla-pod: #6b4a1f;
+
+  /* Neutrals */
+  --color-canvas: #f7f8f4;     /* page background (off-white: less glare outdoors) */
+  --color-card: #ffffff;
+  --color-inset: #eef1ea;
+  --color-ink: #18201b;        /* body text */
+  --color-ink-muted: #55605a;  /* secondary text */
+  --color-line: #dde3dc;       /* dividers */
+  --color-line-strong: #858f89;/* input + outline button borders (≥3:1) */
+
+  /* Status — meaning only, always paired with an icon or text */
+  --color-ok: #2c694e;
+  --color-ok-soft: #e6f2eb;
+  --color-warn: #8a5000;
+  --color-warn-soft: #fbf0dc;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+  --color-info: #1f5f9e;
+  --color-info-soft: #e8f0f8;
+
+  /* Map zones (Okabe–Ito, colour-blind safe). Markers only, always lettered. */
+  --color-map-a: #0072b2;
+  --color-map-b: #e69f00;
+  --color-map-c: #cc79a7;
+  --color-map-d: #009e73;
+
+  /* Type: families come from next/font variables set on <html> by each app */
+  --font-ui: var(--font-fira-sans), var(--font-noto-sinhala), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-num: var(--font-fira-code), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type scale (rem). Nothing below 12px; body and inputs 16px. */
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.25rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.625rem;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.625rem;
+  --text-h2: 1.5rem;
+  --text-h2--line-height: 1.875rem;
+  --text-h1: 1.875rem;
+  --text-h1--line-height: 2.25rem;
+
+  /* Shape + depth */
+  --radius-control: 0.75rem;  /* buttons, inputs */
+  --radius-card: 0.75rem;
+  --radius-sheet: 1.25rem;
+  --shadow-raised: 0 2px 8px rgb(1 45 29 / 0.12);
+  --shadow-overlay: 0 -4px 24px rgb(1 45 29 / 0.18);
+
+  /* Motion */
+  --ease-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+:root {
+  /* Installed PWA (viewport-fit=cover): notch / home bar insets; 0 in a browser tab */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* Motion durations */
+  --dur-press: 120ms;
+  --dur-enter: 200ms;
+  --dur-sheet: 280ms;
+
+  /* Touch target minimum */
+  --tap: 44px;
+}
+
+@keyframes vm-sheet-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes vm-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes vm-shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: calc(200px + 100%) 0; }
+}
+
+/* <dialog>-based Sheet + Dialog */
+dialog.vm-sheet::backdrop,
+dialog.vm-dialog::backdrop {
+  background: rgb(1 45 29 / 0.45);
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.vm-sheet[open] { animation: vm-sheet-in var(--dur-sheet) var(--ease-enter); }
+  dialog.vm-dialog[open] { animation: vm-fade-in var(--dur-enter) var(--ease-enter); }
+  .vm-skeleton {
+    background-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.6), transparent);
+    background-size: 200px 100%;
+    background-repeat: no-repeat;
+    animation: vm-shimmer 1.2s ease-in-out infinite;
+  }
+}

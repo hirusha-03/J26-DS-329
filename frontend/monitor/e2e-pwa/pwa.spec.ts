@@ -62,3 +62,11 @@ test("a new version waits for the user, then reloads on tap", async ({ page }) =
     .poll(() => page.evaluate(() => navigator.serviceWorker.controller?.scriptURL ?? "").catch(() => ""))
     .toContain("v=next-build");
 });
+
+test("the design-system review page is not shipped in production", async ({ page }) => {
+  // The streamed layout fixes the HTTP status at 200 before notFound() runs, so check what
+  // is actually rendered: Next's not-found fallback, never the component showcase.
+  const res = await page.goto("/dev/ui");
+  expect(await res?.text()).toContain("NEXT_HTTP_ERROR_FALLBACK;404");
+  await expect(page.getByRole("heading", { name: "Component review" })).toHaveCount(0);
+});
