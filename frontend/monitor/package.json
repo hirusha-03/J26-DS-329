@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "eval:meter": "node scripts/eval-meter.mjs"
+    "eval:meter": "node scripts/eval-meter.mjs",
+    "test:e2e": "playwright test",
+    "test:baseline": "playwright test -c playwright.baseline.config.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",
@@ -28,6 +30,7 @@
     "zustand": "^5.0.14"
   },
   "devDependencies": {
+    "@playwright/test": "1.64.1",
     "@tailwindcss/postcss": "^4",
     "@types/leaflet": "^1.9.21",
     "@types/node": "^20",
