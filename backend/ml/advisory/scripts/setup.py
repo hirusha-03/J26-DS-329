@@ -10,7 +10,6 @@ Stdlib only outside the venv subprocess calls.
 """
 import os
 import subprocess
-import sys
 import venv
 from pathlib import Path
 
