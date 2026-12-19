@@ -59,27 +59,30 @@ python -m venv .venv-features
 pip install -r requirements-features.txt
 ```
 
-### One-time data setup (not in git)
+### One-time setup (fresh clone)
 
-`index/`, `outputs/cache/`, and `data/raw/` are gitignored — the FAISS index and
-retrieval cache are derived artifacts, not source. On a fresh clone:
+The KB PDF, FAISS index, and the one cache file the live API needs
+(`outputs/cache/chunk_tok_vecs.pkl`) are committed to git, so no index-building
+step is required. Run the setup script instead of following manual steps:
 
-1. Place the knowledge-base PDF in `data/raw/` (ask the advisory module owner
-   for the current source document).
-2. Build the index and cache:
-   ```bash
-   .venv\Scripts\python.exe src\build_index.py
-   .venv\Scripts\python.exe src\features.py
-   ```
-   (`outputs/models/sufficiency_lr_m3q.joblib`, `model_card.json`, and
-   `feature_blocks.json` are already committed — no need to retrain unless the
-   classifier itself changes.)
-3. Make sure the BGE-M3 model (`BAAI/bge-m3`) is cached locally. `rag.py` sets
-   `HF_HUB_OFFLINE=1`, so it will not download the model at runtime — on a new
-   machine, run once with that variable unset (or pre-populate the Hugging
-   Face cache) so the weights are fetched before the first live run.
-4. Add `OPENROUTER_API_KEY` and `ADVISORY_LLM_MODEL` to `backend/.env` (see
-   `backend/.env.example`).
+```bash
+cd backend/ml/advisory
+python scripts/setup.py
+```
+
+This creates `.venv-features` if missing, installs
+`requirements-features.txt`, verifies all committed artifacts are present,
+pre-fetches the BGE-M3 weights into the local Hugging Face cache, and warns if
+`OPENROUTER_API_KEY` / `ADVISORY_LLM_MODEL` aren't set in `backend/.env` (see
+`backend/.env.example` — the API still starts without them, falling back to
+the top passage instead of an LLM answer).
+
+Re-run it any time — it's idempotent and safe on an existing `.venv-features`.
+
+If you're rebuilding the index from a new KB PDF or retraining the sufficiency
+classifier, see `src/build_index.py` and `src/features.py` (research `.venv`,
+not `.venv-features`); `features.py` additionally needs
+`data/queries/queries_master.csv`.
 
 ### Running the live demo API
 
