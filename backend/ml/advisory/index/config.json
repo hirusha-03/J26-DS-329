@@ -1,0 +1,12 @@
+{
+  "model": "BAAI/bge-m3",
+  "max_seq_length": 512,
+  "chunk_size_words": 250,
+  "chunk_overlap_words": 50,
+  "min_subsection_words": 0,
+  "top_k": 3,
+  "n_chunks": 92,
+  "pdf_file": "Vanilla_Cultivation.pdf",
+  "build_timestamp": "2026-10-14T09:46:52.348648+00:00",
+  "frozen": true
+}

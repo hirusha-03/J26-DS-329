@@ -40,6 +40,10 @@ backend/ml/advisory/.venv/
 
 # Advisory research data
 backend/ml/advisory/index/*
+# **/data/raw/ above excludes the directory itself, which blocks re-including
+# files inside it by filename alone — un-exclude the dir first, then exclude
+# its contents again so the specific-file negations below can take effect.
+!/backend/ml/advisory/data/raw/
 /backend/ml/advisory/data/raw/*
 /backend/ml/advisory/data/queries/*
 /backend/ml/advisory/data/labels/*
@@ -51,6 +55,13 @@ backend/ml/advisory/outputs/cache/
 !/backend/ml/advisory/data/queries/.gitkeep
 !/backend/ml/advisory/data/labels/.gitkeep
 !backend/ml/advisory/index/.gitkeep
+
+# Live-demo artifacts: small, committed so a fresh clone works out of the box
+# (see backend/ml/advisory/README.md one-time setup)
+!/backend/ml/advisory/data/raw/Vanilla_Cultivation.pdf
+!backend/ml/advisory/index/faiss.index
+!backend/ml/advisory/index/chunks.json
+!backend/ml/advisory/index/config.json
 
 # Vine measurement development backups
 *.backup
