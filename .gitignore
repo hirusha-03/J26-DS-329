@@ -48,7 +48,9 @@ backend/ml/advisory/index/*
 /backend/ml/advisory/data/queries/*
 /backend/ml/advisory/data/labels/*
 
-backend/ml/advisory/outputs/cache/
+# Same parent-dir-exclusion issue as data/raw/ above.
+!/backend/ml/advisory/outputs/cache/
+/backend/ml/advisory/outputs/cache/*
 
 # Preserve folder structure
 !/backend/ml/advisory/data/raw/.gitkeep
@@ -62,6 +64,10 @@ backend/ml/advisory/outputs/cache/
 !backend/ml/advisory/index/faiss.index
 !backend/ml/advisory/index/chunks.json
 !backend/ml/advisory/index/config.json
+# rag.py's AdvisoryRAG loads only this one cache file at live-API startup
+# (chunk-side BGE-M3 colbert vectors); the query-side cache files and other
+# outputs/cache/* siblings stay ignored — not needed to serve /ask.
+!backend/ml/advisory/outputs/cache/chunk_tok_vecs.pkl
 
 # Vine measurement development backups
 *.backup
