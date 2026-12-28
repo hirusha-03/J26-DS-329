@@ -50,6 +50,27 @@ This is the backend API server for the Vanilla Monitor PWA. It connects to Supab
    - Access the health check endpoint: [http://localhost:8000/health](http://localhost:8000/health)
    - View the interactive Swagger API documentation: [http://localhost:8000/docs](http://localhost:8000/docs)
 
+## Advisory module (RAG API)
+
+The advisory module runs as its own process on its own port, with its own
+venv (heavier ML deps — BGE-M3 embeddings, FAISS — kept isolated from this
+backend's `requirements.txt`). One-time setup (first run on a machine only):
+
+```bash
+cd ml/advisory
+python scripts/setup.py
+```
+
+Then run both processes together:
+
+```bash
+uvicorn app.main:app --reload --port 8000
+ml\advisory\.venv-features\Scripts\python.exe -m uvicorn ml.advisory.src.api:app --host 127.0.0.1 --port 8001
+```
+
+See `ml/advisory/README.md` for details (data/model artifacts, `.env` keys,
+troubleshooting).
+
 ## Optional disease explanations (Grad-CAM)
 
 `POST /api/disease/predict` continues to use ONNX Runtime. Grad-CAM adds a

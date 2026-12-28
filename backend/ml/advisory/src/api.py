@@ -20,6 +20,7 @@ import threading
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # rag.py/config.py use bare imports
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))  # backend/ — shared app.core.config
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -28,12 +29,13 @@ from pydantic import BaseModel, field_validator
 
 import config
 from rag import AdvisoryRAG
+from app.core.config import get_cors_origins
 
 app = FastAPI(title="Vanilla Advisory API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=get_cors_origins(),
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
