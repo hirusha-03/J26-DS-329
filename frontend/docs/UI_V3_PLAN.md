@@ -28,7 +28,7 @@ One address, one install. Field app at `/`, dashboard app at `/analytics`, proxi
 | # | Work | Done when |
 |---|---|---|
 | P1 | PWA base: one address, service worker, icons, offline page, update prompt, offline sign-in (from `ui-redesign` M0, M1, M1.8) | builds + PWA + smoke tests pass |
-| P2 | Phone entry: module tiles on Home; Disease / Measure / Ask on the plant page, carrying the plant ID | every module ≤ 2 taps from Home |
+| P2 | Phone entry: module tiles on Home; Disease / Measure / Ask on the plant page, links carry `?plant=` (Disease shows it; Measure and Ask prefill to agree with M3, M4 owners) | every module ≤ 2 taps from Home |
 | P3 | Phone layout of M1–M4 pages at 360–430 px: no sideways scroll, 44 px targets, camera first | checked at 375 px + real phone |
 | P4 | Hosting: both apps + main API; API login; photo shrink under host limit; advisory separately | phone test over HTTPS |
 | P5 | M1 on the device (ONNX in browser), for offline checks | same results as the server on the test photos |

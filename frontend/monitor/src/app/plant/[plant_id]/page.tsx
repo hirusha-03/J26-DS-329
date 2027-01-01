@@ -1,5 +1,6 @@
 'use client';
 
+import ModuleLinks from '@/components/ModuleLinks';
 import { useEffect, useState, useRef, use } from 'react';
 import { useRouter } from 'next/navigation';
 import {
@@ -226,6 +227,8 @@ export default function PlantTwinPage({ params }: { params: Promise<{ plant_id: 
 
       {/* ── CONTENT SECTIONS ── */}
       <div className="px-5 pt-5 space-y-4">
+
+        <ModuleLinks plantId={plant_id} />
 
         {/* Section 1 — Basic Information */}
         <Section title="Basic Information" icon={<Leaf className="h-3.5 w-3.5" />}>

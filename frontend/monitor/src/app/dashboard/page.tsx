@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 'use client';
 
+import ModuleLinks from '@/components/ModuleLinks';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
@@ -471,6 +472,12 @@ export default function DashboardPage() {
               </div>
             </button>
           </div>
+        </div>
+
+        {/* Research modules (M1-M4) */}
+        <div>
+          <h2 className="text-xs font-bold uppercase tracking-widest text-text-secondary mb-3">Modules</h2>
+          <ModuleLinks />
         </div>
 
         {/* Recent Submissions */}
