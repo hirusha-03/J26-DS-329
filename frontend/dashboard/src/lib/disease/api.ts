@@ -1,3 +1,4 @@
+import { authHeaders } from "@/lib/apiAuth";
 import { API_BASE_URL } from "@/lib/constants";
 import type { ExplainResponse, ModelStatus, Prediction } from "./types";
 
@@ -15,6 +16,7 @@ export class DiseaseApiError extends Error {
 }
 
 const STATUS_MESSAGES: Record<number, string> = {
+  401: "Sign in again to use this.",
   400: "The photo couldn't be read. Try a different image.",
   413: "The photo is larger than 10 MB. Choose a smaller one.",
   415: "Only JPG, PNG and WebP photos are supported.",
@@ -36,7 +38,11 @@ async function request<T>(path: string, init: RequestInit, timeoutMs: number, si
   signal?.addEventListener("abort", cancel, { once: true });
   const timer = setTimeout(() => { timedOut = true; controller.abort(); }, timeoutMs);
   try {
-    const res = await fetch(`${API_BASE_URL}${path}`, { ...init, signal: controller.signal });
+    const res = await fetch(`${API_BASE_URL}${path}`, {
+      ...init,
+      headers: init.method === "GET" ? undefined : await authHeaders(),
+      signal: controller.signal,
+    });
     if (!res.ok) {
       let detail: string | undefined;
       try {
@@ -68,8 +74,9 @@ async function request<T>(path: string, init: RequestInit, timeoutMs: number, si
   }
 }
 
+/** Long wait on purpose: free hosting sleeps when idle and takes about a minute to wake. */
 export function getModelStatus(): Promise<ModelStatus> {
-  return request<ModelStatus>("/api/disease/status", { method: "GET" }, 8_000);
+  return request<ModelStatus>("/api/disease/status", { method: "GET" }, 90_000);
 }
 
 export function predictDisease(file: File): Promise<Prediction> {

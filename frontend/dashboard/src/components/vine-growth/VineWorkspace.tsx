@@ -2,6 +2,7 @@
 
 import { ChangeEvent, PointerEvent, useEffect, useRef, useState } from "react";
 import { Check, Download, ImagePlus, RotateCcw, Trash2, Undo2 } from "lucide-react";
+import { authHeaders } from "@/lib/apiAuth";
 import { API_BASE_URL } from "@/lib/constants";
 
 type Point = { x: number; y: number };
@@ -325,6 +326,7 @@ export default function VineWorkspace() {
 
       const response = await fetch(`${API_BASE_URL}/api/vine/trace`, {
         method: "POST",
+        headers: await authHeaders(),
         body: formData,
       });
 
@@ -405,6 +407,7 @@ export default function VineWorkspace() {
 
       const response = await fetch(`${API_BASE_URL}/api/vine/measure`, {
         method: "POST",
+        headers: await authHeaders(),
         body: formData,
       });
 

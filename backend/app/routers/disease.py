@@ -1,9 +1,10 @@
 import logging
 from typing import Annotated
 
-from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from fastapi.concurrency import run_in_threadpool
 
+from app.core.auth import require_user
 from app.services.disease import gradcam
 from app.services.disease.inference import ModelUnavailable, get_model, load_card
 from app.services.disease.schemas import ExplainResponse, ModelStatusResponse
@@ -40,7 +41,7 @@ def _predict(data: bytes):
         return model.predict(img)
 
 
-@router.post("/predict")
+@router.post("/predict", dependencies=[Depends(require_user)])
 async def predict(file: Annotated[UploadFile, File()]):
     return await run_in_threadpool(_predict, await read_upload(file))
 
@@ -76,7 +77,7 @@ def _explain(data: bytes, expected_version: str | None):
         gradcam.SLOT.release()
 
 
-@router.post("/explain", response_model=ExplainResponse)
+@router.post("/explain", response_model=ExplainResponse, dependencies=[Depends(require_user)])
 async def explain(
     file: Annotated[UploadFile, File()],
     expected_model_version: Annotated[str | None, Form(max_length=128)] = None,

@@ -56,7 +56,7 @@ jobs:
       - name: Import without optional torch dependencies
         run: python -c "import sys; import app.main; assert 'torch' not in sys.modules"
       - name: API tests (fake model; real-model parity tests skip without weights)
-        run: python -m pytest -q tests/disease
+        run: python -m pytest -q tests/core tests/disease
 
   explanation:
     runs-on: ubuntu-latest
